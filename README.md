@@ -4,7 +4,7 @@
 
 Circuit Ward is a browser repair puzzle with 15 cases, a virtual multimeter, a limited repair budget, and deterministic electrical and thermal models. The game runs entirely in the browser without a login.
 
-[Play Circuit Ward](https://hkalbertkim.github.io/circuit-ward/) · [Power detective challenge](https://hkalbertkim.github.io/circuit-ward/?case=13) · [Judge mode](https://hkalbertkim.github.io/circuit-ward/?case=13&judge=1) · [Watch actual gameplay (2:11)](https://youtu.be/S1Vlm-PWn8I)
+[Play Circuit Ward](https://hkalbertkim.github.io/circuit-ward/) · [Power detective challenge](https://hkalbertkim.github.io/circuit-ward/?case=13) · [Judge mode](https://hkalbertkim.github.io/circuit-ward/?case=13&judge=1) · [Watch actual gameplay - Aiden narration (2:11)](https://youtu.be/G7m4aifvU-0)
 
 > Public GitHub Pages hosting was verified on 2026-12-05. The browser game does not require sign-in.
 
