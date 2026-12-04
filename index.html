@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131716"><title>Circuit Ward — Night shift</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="Circuit Ward home"><span class="brand-icon">✚</span><span>CIRCUIT<span class="accent">WARD</span><small>THE NIGHT SHIFT</small></span></a><div class="top-right"><span class="tag"><i></i> BROWSER REPAIR GAME</span><button id="judge" class="ghost">Judge mode</button></div></header>
+  <div id="app" class="layout">
+    <aside class="sidebar" aria-label="Missions"><div class="side-title"><span>CASE FILES</span><strong id="progress-count">0/15</strong></div><div class="progress-track"><span id="progress-bar"></span></div><nav id="missions"></nav><div class="side-foot"><p>Nothing is dead.<br>Only waiting to be repaired.</p><small>Fictional repair lab · Educational models</small></div></aside>
+    <main id="main">
+      <section id="tutorial" class="tutorial" aria-label="Quick start"><div class="tutorial-kicker">FIRST NIGHT ON CALL</div><div><strong>Three moves, one less haunted gadget.</strong><span>Read the ticket → choose compatible salvage → run the model diagnostics. On power cases, measure first and keep the virtual supply off for Ω / continuity.</span></div><button class="tutorial-dismiss" type="button">Got it</button></section>
+      <section id="ticket"></section>
+      <div class="workspace">
+        <section class="bench panel"><div class="panel-heading"><span><b class="dot"></b> LIVE WORKBENCH</span><span id="bench-state">POWER OFF</span></div><div class="bench-caption">A tidy bench is a kind bench. The board below is the actual educational model you are testing.</div><div id="board" class="board"></div><div id="slots" class="slots"></div><div id="bench-result" class="bench-result" aria-live="polite" hidden></div><div class="tools"><button id="measure" class="tool">⌁ <span>Measure</span></button><button id="run" class="primary">▶ RUN DIAGNOSTICS</button><button id="reset" class="tool">↺ <span>Reset</span></button></div></section>
+        <section id="meter-lab" class="meter-panel panel" aria-label="Virtual multimeter" hidden></section>
+        <section class="diagnostics panel"><div class="panel-heading"><span>DIAGNOSTICS</span><span id="test-status">STANDBY</span></div><div class="diagnostic-caption">Evidence, not vibes. Every bar is calculated from this case’s limits.</div><div id="results" aria-live="polite"></div><div id="outcome"></div></section>
+      <section class="inventory panel"><div class="panel-heading"><span>SALVAGE INVENTORY</span><span id="slot-hint"></span></div><div class="inventory-caption">Small shelf, meaningful choices. Pick a slot above, then tap one compatible part.</div><div id="parts"></div></section>
+      </div>
+      <details id="proof" class="panel proof"><summary>Model &amp; proof · inspect actual calculations</summary><div id="proof-body"></div></details>
+    </main>
+  </div>
+  <footer>© Circuit Ward · Fictional devices, educational models. Not real-world repair instructions.</footer>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
