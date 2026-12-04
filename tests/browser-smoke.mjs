@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {levels} from '../src/levels.js';
+import {solutions} from '../src/engine.js';
 const app=process.env.CW_URL||'http://127.0.0.1:18747';
 const endpoint=process.env.CDP_ENDPOINT||'http://127.0.0.1:52034';
 const version=await (await fetch(endpoint+'/json/version')).json();
@@ -51,6 +53,24 @@ try{
  assert.equal(await ev("document.documentElement.scrollWidth<=window.innerWidth+1"),true);assert.equal(await ev("document.querySelector('#meter-lab').getBoundingClientRect().top<innerHeight"),true,'mobile meter starts in first viewport');await fs.writeFile('artifacts/night-shift-start-mobile.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false},session)).data,'base64'));
  await ev("document.querySelector('#meter-lab').scrollIntoView({block:'start'})");await wait(100);
  await fs.writeFile('artifacts/power-lab-mobile.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false},session)).data,'base64'));
+ // Every authored case: actual reset, selection of a feasible configuration and diagnostic click.
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false},session);
+ const allCases=[];
+ for(const [i,l] of levels.entries()){
+   await click('[data-case="'+i+'"]');
+   assert.equal(await ev("document.querySelector('h1').textContent"),l.name);
+   await click('#reset');
+   const config=solutions(l)[0];assert.ok(config,l.id+' has feasible configuration');
+   for(const [slotIndex,slot] of l.slots.entries()){
+     await click('[data-slot="'+slotIndex+'"]');
+     await click('[data-part="'+config[slot.id]+'"]');
+   }
+   await click('#run');
+   assert.equal(await status(),'PASS',l.id+' actual UI repair');
+   assert.equal(await ev("document.documentElement.scrollWidth<=window.innerWidth+1"),true,l.id+' no horizontal overflow');
+   allCases.push(l.id);
+ }
+ assert.equal(allCases.length,15);
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({passed:true,cases:15,browser:version.Browser,checks:['real UI navigation','probe readings before/after','continuity','powered resistance interlock','powered replacement lock','short case repair','double-fault failure/recovery','tablet repair','desktop meter action above fold','no decorative part SVG','matched baseline evidence','visible repair ribbon','mobile meter starts above fold','mobile overflow','no JS exceptions'],screenshots:['artifacts/night-shift-start-desktop.png','artifacts/night-shift-start-mobile.png','artifacts/power-lab-desktop.png','artifacts/power-lab-mobile.png']},null,2));
+ console.log(JSON.stringify({passed:true,cases:15,allCasesPassed:allCases,browser:version.Browser,checks:['real UI navigation','probe readings before/after','continuity','powered resistance interlock','powered replacement lock','short case repair','double-fault failure/recovery','tablet repair','desktop meter action above fold','no decorative part SVG','matched baseline evidence','visible repair ribbon','mobile meter starts above fold','mobile overflow','no JS exceptions'],screenshots:['artifacts/night-shift-start-desktop.png','artifacts/night-shift-start-mobile.png','artifacts/power-lab-desktop.png','artifacts/power-lab-mobile.png']},null,2));
 }finally{if(context)await send('Target.disposeBrowserContext',{browserContextId:context}).catch(()=>{});ws.close();}

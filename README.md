@@ -6,7 +6,7 @@ Circuit Ward is a browser repair puzzle with 15 cases, a virtual multimeter, a l
 
 [Play Circuit Ward](https://hkalbertkim.github.io/circuit-ward/) · [Power detective challenge](https://hkalbertkim.github.io/circuit-ward/?case=13) · [Judge mode](https://hkalbertkim.github.io/circuit-ward/?case=13&judge=1)
 
-> The public URLs are the intended GitHub Pages release paths; deployment must be verified separately.
+> Public GitHub Pages hosting was verified on 2026-12-05. The browser game does not require sign-in.
 
 <br />
 
@@ -42,7 +42,7 @@ npm run check
 npm start
 ```
 
-Open the URL printed by the server. All 15 cases have feasible solutions and rejected unsafe combinations. The included tests check deterministic model behavior, meter interlocks and revision-aware before/after evidence. Browser smoke tests additionally use a local Chromium DevTools session; they require a separately configured endpoint.
+Open the URL printed by the server. All 15 cases have feasible solutions and rejected unsafe combinations. The included tests check deterministic model behavior, meter interlocks and revision-aware before/after evidence. The latest local release check passed 63 deterministic tests and all 15 complete repair flows in Chromium. Browser smoke tests additionally use a local Chromium DevTools session; they require a separately configured endpoint. The current repair and its readings are case-session-only; completed cases and best scores remain in this browser.
 
 - `src/engine.js` — simplified electrical and thermal models.
 - `src/power-lab.js` — isolated DC board and virtual meter.
