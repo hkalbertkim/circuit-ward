@@ -24,6 +24,8 @@ Circuit Ward is a browser repair puzzle with 15 cases, a virtual multimeter, a l
 
 Read the repair ticket, select a compatible part for each slot, and run diagnostics. A repaired device must satisfy its model's limits and the repair budget. A lucky guess is not a measurement. Power cases reward you for recording matched before/after readings.
 
+<br />
+
 ## Power detective
 
 Open Case 13, **The Case of the Missing Rail**. With the virtual power disconnected, measure BUS to GND in resistance mode. In DC voltage mode, inspect the powered fictional board. Select the compatible rail module and remeasure the same points under the same conditions. Run diagnostics. A pass and a changed matched pair earn the evidence badge.
@@ -48,6 +50,8 @@ Open the URL printed by the server. All 15 cases have feasible solutions and rej
 - `src/power-lab.js` — isolated DC board and virtual meter.
 - `src/diagnosis-notebook.js` — historical versus current measurements.
 - `tests/` — deterministic tests and optional browser smoke harness.
+
+<br />
 
 ## Built with Kiro
 
